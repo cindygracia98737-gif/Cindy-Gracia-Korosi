@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Korosi & Perkaratan Besi | Kimia SMA Kelas XII</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            rust: {
+              50: '#fff5f0',
+              100: '#ffe6d9',
+              500: '#d9531e',
+              600: '#b83c0e',
+              700: '#8f2c08',
+              900: '#4a1403',
+            },
+            iron: {
+              700: '#334155',
+              800: '#1e293b',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .periodic-card {
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+    .periodic-card:hover {
+      transform: translateY(-6px) scale(1.03);
+    }
+    .chem-sub {
+      font-size: 0.72em;
+      vertical-align: sub;
+    }
+    .chem-sup {
+      font-size: 0.72em;
+      vertical-align: super;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+  <!-- Navbar -->
+  <nav class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 font-extrabold text-lg tracking-tight">
+        <span class="w-9 h-9 rounded-lg bg-gradient-to-br from-orange-600 to-amber-700 text-white flex items-center justify-center font-mono text-sm shadow-md">
+          26<br>Fe
+        </span>
+        <span>Chem<span class="text-orange-600 dark:text-orange-400">Corrosion</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#pengertian" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Konsep & Unsur</a>
+        <a href="#mekanisme" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Mekanisme Redoks</a>
+        <a href="#faktor" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Faktor & Volta</a>
+        <a href="#simulasi" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Lab Virtual</a>
+        <a href="#pencegahan" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Pencegahan</a>
+        <a href="#kuis" class="hover:text-orange-600 dark:hover:text-orange-400 transition">Kuis</a>
+      </div>
+
+      <button id="themeToggle" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition text-slate-700 dark:text-amber-400">
+        <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="5"></circle>
+          <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+        </svg>
+        <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800 bg-gradient-to-b from-orange-50/70 via-white to-slate-50 dark:from-slate-900 dark:via-slate-950 dark:to-slate-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-24 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-orange-100 text-orange-800 dark:bg-orange-950/80 dark:text-orange-300 border border-orange-200 dark:border-orange-800/60">
+          <span class="w-2 h-2 rounded-full bg-orange-600 animate-ping"></span>
+          Materi Elektrokimia • Kimia SMA
+        </div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
+          Korosi & Perkaratan Besi
+          <span class="block text-transparent bg-clip-text bg-gradient-to-r from-orange-600 via-amber-600 to-red-700 dark:from-orange-400 dark:to-amber-500">
+            (Fe<span class="chem-sub">2</span>O<span class="chem-sub">3</span>·xH<span class="chem-sub">2</span>O)
+          </span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+          Pelajari bagaimana proses sel volta alami mengubah logam besi yang kokoh menjadi karat rapuh berwarna cokelat kemerahan melalui reaksi redoks elektrokimia, lengkap dengan simulasi laboratorium virtual.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <a href="#mekanisme" class="px-6 py-3 rounded-xl font-bold text-white bg-orange-600 hover:bg-orange-700 shadow-lg shadow-orange-600/25 transition">
+            Pelajari Reaksi Redoks
+          </a>
+          <a href="#simulasi" class="px-6 py-3 rounded-xl font-bold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:border-orange-500 transition">
+            Coba Lab Virtual Paku
+          </a>
+        </div>
+      </div>
+
+      <!-- Periodic Elements Showcase -->
+      <div class="md:col-span-5 flex flex-col items-center">
+        <p class="text-xs font-mono uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-4">Unsur Utama Pembentuk Karat</p>
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 w-full max-w-sm">
+          <!-- Fe Card -->
+          <div class="periodic-card bg-gradient-to-br from-slate-700 to-slate-900 text-white p-4 rounded-2xl border-2 border-slate-500 shadow-xl">
+            <div class="flex justify-between text-xs font-mono opacity-80">
+              <span>26</span>
+              <span>55,85</span>
+            </div>
+            <div class="text-4xl font-extrabold font-mono my-2 text-amber-400">Fe</div>
+            <div class="text-xs font-bold">Besi</div>
+            <div class="text-[10px] opacity-75 mt-0.5">Logam Transisi</div>
+          </div>
+
+          <!-- O Card -->
+          <div class="periodic-card bg-gradient-to-br from-sky-700 to-blue-900 text-white p-4 rounded-2xl border-2 border-sky-400 shadow-xl">
+            <div class="flex justify-between text-xs font-mono opacity-80">
+              <span>8</span>
+              <span>16,00</span>
+            </div>
+            <div class="text-4xl font-extrabold font-mono my-2 text-sky-300">O</div>
+            <div class="text-xs font-bold">Oksigen</div>
+            <div class="text-[10px] opacity-75 mt-0.5">Nonlogam (Oksidator)</div>
+          </div>
+
+          <!-- H Card -->
+          <div class="periodic-card bg-gradient-to-br from-teal-700 to-emerald-900 text-white p-4 rounded-2xl border-2 border-teal-400 shadow-xl">
+            <div class="flex justify-between text-xs font-mono opacity-80">
+              <span>1</span>
+              <span>1,008</span>
+            </div>
+            <div class="text-4xl font-extrabold font-mono my-2 text-emerald-300">H</div>
+            <div class="text-xs font-bold">Hidrogen</div>
+            <div class="text-[10px] opacity-75 mt-0.5">Pembentuk H<span class="chem-sub">2</span>O</div>
+          </div>
+        </div>
+
+        <!-- Rust Formula Badge -->
+        <div class="mt-5 w-full max-w-sm p-4 rounded-2xl bg-orange-950/10 dark:bg-orange-950/40 border border-orange-300 dark:border-orange-800/70 text-center">
+          <span class="text-xs font-semibold text-orange-800 dark:text-orange-300 block">Senyawa Karat (Besi(III) Oksida Terhidrat)</span>
+          <span class="font-mono font-bold text-lg text-orange-700 dark:text-orange-400">
+            4Fe(s) + 3O<span class="chem-sub">2</span>(g) + 2xH<span class="chem-sub">2</span>O(l) → 2Fe<span class="chem-sub">2</span>O<span class="chem-sub">3</span>·xH<span class="chem-sub">2</span>O(s)
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-14 space-y-24">
+
+    <!-- Section 1: Pengertian & Konsep Dasar -->
+    <section id="pengertian" class="scroll-mt-24 space-y-8">
+      <div class="max-w-3xl">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">01 • Konsep Dasar</span>
+        <h2 class="text-3xl font-extrabold mt-1">Apa Itu Korosi?</h2>
+        <p class="mt-3 text-slate-600 dark:text-slate-300 leading-relaxed">
+          <strong>Korosi</strong> adalah peristiwa kerusakan atau degradasi kualitas logam akibat reaksi redoks antara suatu logam dengan berbagai zat di lingkungannya (seperti gas oksigen, air, dan zat elektrolit) yang menghasilkan senyawa-senyawa yang tidak dikehendaki. Pada logam besi (<strong>Fe</strong>), peristiwa korosi secara khusus disebut <strong>perkaratan</strong>.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 font-mono font-bold flex items-center justify-center mb-4">
+            e⁻
+          </div>
+          <h3 class="font-bold text-lg mb-2">Sel Volta Alami</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Perkaratan bekerja layaknya sel Galvani (sel Volta) mikroskopis. Bagian besi tertentu bertindak sebagai <strong>anode</strong> (mengalami oksidasi) dan bagian lainnya bertindak sebagai <strong>katode</strong> (tempat reduksi oksigen).
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-sky-100 dark:bg-sky-900/40 text-sky-700 dark:text-sky-300 font-mono font-bold flex items-center justify-center mb-4">
+            O<span class="chem-sub">2</span>+H<span class="chem-sub">2</span>O
+          </div>
+          <h3 class="font-bold text-lg mb-2">Dua Syarat Mutlak</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Besi tidak akan berkarat jika hanya terkena air tanpa oksigen, maupun hanya terkena gas oksigen kering tanpa uap air. Keduanya harus hadir bersamaan sebagai reaktan dan medium penghantar ion.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-11 h-11 rounded-xl bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300 font-mono font-bold flex items-center justify-center mb-4">
+            Fe<span class="chem-sub">2</span>O<span class="chem-sub">3</span>
+          </div>
+          <h3 class="font-bold text-lg mb-2">Sifat Karat yang Rapuh</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Berbeda dengan oksida aluminium (Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span>) yang rapat dan melindungi logam di bawahnya, karat besi berpori dan mudah mengelupas sehingga korosi terus menembus ke bagian dalam besi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Mekanisme Elektrokimia & Animasi -->
+    <section id="mekanisme" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">02 • Mekanisme Elektrokimia</span>
+        <h2 class="text-3xl font-extrabold mt-1">Tahapan Reaksi Perkaratan Besi</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">
+          Perhatikan bagaimana tetesan air pada permukaan besi menciptakan sel elektrokimia dengan potensial sel standar positif ($E^\circ_{\text{sel}} > 0$) sehingga berlangsung spontan.
+        </p>
+      </div>
+
+      <!-- Interactive Canvas Animation -->
+      <div class="rounded-3xl overflow-hidden bg-slate-900 text-white border border-slate-700 shadow-xl">
+        <div class="p-4 sm:p-6 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h3 class="font-bold text-lg">Visualisasi Mikroskopis Tetesan Air pada Besi</h3>
+            <p class="text-xs text-slate-400">Amati pelepasan ion Fe²⁺ di tengah tetesan (anode) dan reduksi O₂ di tepi tetesan (katode).</p>
+          </div>
+          <div class="flex gap-2">
+            <button id="toggleAnimBtn" class="px-4 py-2 rounded-lg text-xs font-bold bg-orange-600 hover:bg-orange-500 transition">
+              Jeda Animasi
+            </button>
+          </div>
+        </div>
+        <div class="relative w-full overflow-x-auto flex justify-center bg-slate-950 p-4">
+          <canvas id="corrosionCanvas" width="760" height="310" class="max-w-full rounded-xl"></canvas>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 bg-slate-900/90 border-t border-slate-800 text-xs">
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> Elektron (e⁻) mengalir di logam</div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> Ion Fe²⁺ larut ke dalam air</div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block"></span> Molekul O₂ tereduksi di tepi</div>
+          <div class="flex items-center gap-2"><span class="w-3 h-3 rounded-full bg-orange-600 inline-block"></span> Endapan karat Fe₂O₃·xH₂O</div>
+        </div>
+      </div>
+
+      <!-- Step-by-Step Equations -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-amber-500 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">TAHAP 1 • ANODE</span>
+            <span class="font-mono text-xs text-slate-500">E° = -0,44 V</span>
+          </div>
+          <h3 class="font-bold text-lg">Oksidasi Logam Besi</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Atom besi di bagian tengah tetesan air (kadar O<span class="chem-sub">2</span> rendah) melepas 2 elektron membentuk ion besi(II) yang larut ke dalam air.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm font-bold text-amber-700 dark:text-amber-300">
+            Fe(s) → Fe<span class="chem-sup">2+</span>(aq) + 2e<span class="chem-sup">-</span>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-sky-500 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">TAHAP 2 • KATODE</span>
+            <span class="font-mono text-xs text-slate-500">E° = +0,40 V</span>
+          </div>
+          <h3 class="font-bold text-lg">Reduksi Gas Oksigen</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Elektron mengalir melalui logam besi menuju tepi tetesan air (kaya O<span class="chem-sub">2</span>) dan mereduksi oksigen serta air menjadi ion hidroksida.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm font-bold text-sky-700 dark:text-sky-300">
+            O<span class="chem-sub">2</span>(g) + 2H<span class="chem-sub">2</span>O(l) + 4e<span class="chem-sup">-</span> → 4OH<span class="chem-sup">-</span>(aq)
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border-l-4 border-orange-600 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300">TAHAP 3 • ENDAPAN</span>
+            <span class="font-mono text-xs text-slate-500">E°sel = +0,84 V</span>
+          </div>
+          <h3 class="font-bold text-lg">Pembentukan Karat</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">
+            Ion Fe<span class="chem-sup">2+</span> bereaksi dengan OH<span class="chem-sup">-</span> membentuk Fe(OH)<span class="chem-sub">2</span>, lalu teroksidasi lanjut oleh O<span class="chem-sub">2</span> menjadi karat cokelat kemerahan.
+          </p>
+          <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 font-mono text-xs sm:text-sm font-bold text-orange-700 dark:text-orange-300">
+            4Fe<span class="chem-sup">2+</span> + O<span class="chem-sub">2</span> + (4+2x)H<span class="chem-sub">2</span>O → 2Fe<span class="chem-sub">2</span>O<span class="chem-sub">3</span>·xH<span class="chem-sub">2</span>O + 8H<span class="chem-sup">+</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Faktor Penyebab & Deret Volta -->
+    <section id="faktor" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">03 • Laju Korosi & Deret Volta</span>
+        <h2 class="text-3xl font-extrabold mt-1">Faktor-Faktor yang Mempercepat Korosi</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-base text-orange-600 dark:text-orange-400 mb-1.5">1. Air dan Kelembapan Udara</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Semakin tinggi kelembapan udara, semakin banyak uap air yang mengembun di permukaan logam sebagai medium terjadinya sel elektrokimia.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-base text-orange-600 dark:text-orange-400 mb-1.5">2. Zat Elektrolit (Asam & Garam)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Larutan garam (NaCl di air laut) dan hujan asam (H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span>, HNO<span class="chem-sub">3</span>) meningkatkan daya hantar listrik sehingga aliran ion berlangsung jauh lebih cepat.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-base text-orange-600 dark:text-orange-400 mb-1.5">3. Permukaan Logam Tidak Rata</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Besi yang tergores, bengkok, atau kasar memiliki perbedaan potensial antarbagian permukaan sehingga lebih mudah membentuk kutub anode-katode.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <h3 class="font-bold text-base text-orange-600 dark:text-orange-400 mb-1.5">4. Kenaikan Suhu</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Suhu yang lebih tinggi memperbesar energi kinetik partikel sehingga laju reaksi oksidasi-reduksi berlangsung lebih cepat.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 sm:col-span-2">
+          <h3 class="font-bold text-base text-orange-600 dark:text-orange-400 mb-1.5">5. Kontak dengan Logam Lain (Sel Galvani)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Jika besi bersentuhan dengan logam yang lebih mulia (E° lebih besar, terletak di kanan Fe pada Deret Volta seperti Cu atau Sn), besi menjadi anode dan korosinya dipercepat.</p>
+        </div>
+      </div>
+
+      <!-- Deret Volta Interactive Bar -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-bold text-xl">Posisi Besi (Fe) dalam Deret Volta</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Klik salah satu unsur logam untuk melihat pengaruhnya jika bersentuhan dengan besi!</p>
+          </div>
+          <span class="text-xs font-mono px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800">Kiri: Mudah Teroksidasi (E° kecil) → Kanan: Mudah Tereduksi (E° besar)</span>
+        </div>
+
+        <div id="voltaContainer" class="flex flex-wrap gap-2 justify-center py-2"></div>
+
+        <div id="voltaInfo" class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 text-sm text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
+          <strong>Besi (Fe, E° = -0,44 V):</strong> Logam referensi utama. Logam di sebelah kiri Fe dapat melindungi besi dari korosi, sedangkan logam di sebelah kanan Fe akan mempercepat perkaratan besi.
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Lab Virtual Eksperimen Paku Besi -->
+    <section id="simulasi" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">04 • Praktikum Kimia Virtual</span>
+        <h2 class="text-3xl font-extrabold mt-1">Simulasi Tabung Reaksi Perkaratan Paku</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">
+          Geser pengatur waktu untuk mengamati perubahan pada 5 tabung reaksi berisi paku besi selama 7 hari pengamatan.
+        </p>
+      </div>
+
+      <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-8">
+        <!-- Day Slider -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700">
+          <div>
+            <label for="daySlider" class="font-bold text-base block">Waktu Pengamatan: <span id="dayLabel" class="text-orange-600 dark:text-orange-400 font-mono text-xl">Hari ke-0</span></label>
+            <span class="text-xs text-slate-500 dark:text-slate-400">Geser slider dari Hari ke-0 hingga Hari ke-7 untuk melihat tingkat korosi.</span>
+          </div>
+          <input id="daySlider" type="range" min="0" max="7" value="0" class="w-full sm:w-72 accent-orange-600 cursor-pointer" />
+        </div>
+
+        <!-- 5 Test Tubes -->
+        <div id="tubesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- Section 5: Pencegahan Korosi -->
+    <section id="pencegahan" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">05 • Solusi & Aplikasi Industri</span>
+        <h2 class="text-3xl font-extrabold mt-1">Cara Pencegahan Korosi Besi</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">
+          Pencegahan korosi dilakukan dengan dua prinsip utama: <strong>mencegah kontak langsung besi dengan O<span class="chem-sub">2</span> dan H<span class="chem-sub">2</span>O</strong>, atau <strong>mengubah besi menjadi katode</strong>.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">Metode Pelapisan Fisik</span>
+          <h3 class="font-bold text-xl">1. Pengecatan & Pelumuran Oli</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong>Pengecatan</strong> diterapkan pada jembatan, pagar, dan bodi mobil untuk menghalangi kontak udara dan air. <strong>Pelumuran oli/gemuk</strong> digunakan pada rantai motor dan komponen mesin yang bergerak agar tidak tergores.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Elektrokimia • E° Lebih Kecil</span>
+          <h3 class="font-bold text-xl">2. Galvanisasi (Pelapisan Seng / Zn)</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Besi dilapisi logam seng (<strong>Zn</strong>, E° = -0,76 V). Meskipun lapisan Zn tergores, besi tetap terlindungi karena Zn lebih reaktif (di kiri Fe pada Deret Volta) sehingga Zn yang teroksidasi terlebih dahulu. Contoh: atap seng dan tiang listrik.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">Elektroplating • E° Lebih Besar</span>
+          <h3 class="font-bold text-xl">3. Tin Plating (Timah) & Cromium Plating</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            <strong>Timah (Sn)</strong> digunakan pada kaleng kemasan makanan karena tidak beracun, namun jika tergores besi akan cepat berkarat. <strong>Kromium (Cr)</strong> digunakan pada bumper kendaraan agar mengilap dan membentuk lapisan oksida pelindung.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Anode Korban (Sacrificial Anode)</span>
+          <h3 class="font-bold text-xl">4. Perlindungan Katodik dengan Mg</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Pipa besi bawah tanah atau lambung kapal laut dihubungkan dengan lempengan logam <strong>Magnesium (Mg, E° = -2,37 V)</strong>. Magnesium bertindak sebagai anode yang dikorbankan (habis teroksidasi), sedangkan pipa besi menjadi katode yang aman.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Kuis Interaktif -->
+    <section id="kuis" class="scroll-mt-24 space-y-8">
+      <div>
+        <span class="text-xs font-mono font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400">06 • Uji Pemahaman</span>
+        <h2 class="text-3xl font-extrabold mt-1">Kuis Evaluasi Materi Korosi</h2>
+        <p class="mt-2 text-slate-600 dark:text-slate-300">Jawab 5 soal pilihan ganda berikut untuk menguji pemahamanmu tentang perkaratan besi.</p>
+      </div>
+
+      <div id="quizBox" class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-md space-y-6"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10 mt-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-400">
+      <div class="flex items-center gap-2 font-bold text-slate-800 dark:text-slate-200">
+        <span class="px-2 py-0.5 rounded bg-orange-600 text-white font-mono text-xs">Fe₂O₃·xH₂O</span>
+        <span>Materi Kimia: Korosi & Perkaratan Besi</span>
+      </div>
+      <p>Dibuat untuk Tugas Kimia • Siap Deploy di GitHub Pages</p>
+    </div>
+  </footer>
+
+  <script>
+    // 1. Dark / Light Theme Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const htmlEl = document.documentElement;
+
+    if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      htmlEl.classList.add('dark');
+    }
+
+    themeToggle.addEventListener('click', () => {
+      htmlEl.classList.toggle('dark');
+      localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 2. Microscopic Corrosion Canvas Animation
+    const canvas = document.getElementById('corrosionCanvas');
+    const ctx = canvas.getContext('2d');
+    let animRunning = true;
+    let frame = 0;
+
+    const electrons = [
+      { x: 370, y: 215, dir: -1, progress: 0 },
+      { x: 390, y: 215, dir: 1, progress: 0.4 },
+      { x: 360, y: 230, dir: -1, progress: 0.7 },
+      { x: 400, y: 230, dir: 1, progress: 0.2 }
+    ];
+
+    const feIons = [
+      { x: 355, y: 185, vy: -0.35, alpha: 1 },
+      { x: 405, y: 180, vy: -0.45, alpha: 0.8 }
+    ];
+
+    function drawScene() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Sky / Air background label
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('UDARA (O₂ dan Uap Air)', 24, 30);
+
+      // Iron Metal Block
+      const ironGrad = ctx.createLinearGradient(0, 195, 0, 295);
+      ironGrad.addColorStop(0, '#475569');
+      ironGrad.addColorStop(1, '#1e293b');
+      ctx.fillStyle = ironGrad;
+      ctx.fillRect(40, 195, 680, 95);
+      ctx.strokeStyle = '#64748b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(40, 195, 680, 95);
+
+      // Anode pit in center
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(380, 195, 36, 0, Math.PI, false);
+      ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = 'bold 13px "JetBrains Mono", monospace';
+      ctx.fillText('LOGAM BESI (Fe)', 60, 272);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('ANODE: Fe → Fe²⁺ + 2e⁻', 295, 272);
+
+      // Water Droplet
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(190, 195);
+      ctx.bezierCurveTo(190, 65, 570, 65, 570, 195);
+      ctx.closePath();
+      const dropGrad = ctx.createRadialGradient(380, 135, 20, 380, 150, 200);
+      dropGrad.addColorStop(0, 'rgba(56, 189, 248, 0.38)');
+      dropGrad.addColorStop(1, 'rgba(2, 132, 199, 0.22)');
+      ctx.fillStyle = dropGrad;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(125, 211, 252, 0.7)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.fillStyle = '#bae6fd';
+      ctx.font = 'bold 12px "Plus Jakarta Sans", sans-serif';
+      ctx.fillText('Tetesan Air (H₂O)', 332, 92);
+
+      // Rust deposits at edges of droplet
+      const rustGrowth = 12 + Math.sin(frame * 0.04) * 2;
+      ctx.fillStyle = '#c2410c';
+      ctx.beginPath();
+      ctx.arc(215, 190, rustGrowth, Math.PI, 0);
+      ctx.arc(232, 192, rustGrowth * 0.8, Math.PI, 0);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(545, 190, rustGrowth, Math.PI, 0);
+      ctx.arc(528, 192, rustGrowth * 0.8, Math.PI, 0);
+      ctx.fill();
+
+      // Cathode Labels
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = 'bold 11px "JetBrains Mono", monospace';
+      ctx.fillText('KATODE: O₂ + 2H₂O + 4e⁻ → 4OH⁻', 50, 145);
+      ctx.fillText('KATODE: O₂ + 2H₂O + 4e⁻ → 4OH⁻', 515, 145);
+
+      // Rust Labels
+      ctx.fillStyle = '#fb923c';
+      ctx.fillText('Karat (Fe₂O₃·xH₂O)', 155, 173);
+      ctx.fillText('Karat (Fe₂O₃·xH₂O)', 505, 173);
+
+      // Oxygen molecules entering droplet edges
+      const o2Offset = Math.sin(frame * 0.05) * 6;
+      drawParticle(175 + o2Offset, 155, 11, '#0284c7', 'O₂');
+      drawParticle(585 - o2Offset, 155, 11, '#0284c7', 'O₂');
+
+      // Animated Electrons moving inside iron from center to edges
+      electrons.forEach(el => {
+        if (animRunning) {
+          el.progress += 0.012;
+          if (el.progress > 1) el.progress = 0;
+        }
+        const currX = 380 + el.dir * (el.progress * 165);
+        drawParticle(currX, el.y, 9, '#f59e0b', 'e⁻');
+      });
+
+      // Animated Fe2+ ions rising into water droplet
+      feIons.forEach(ion => {
+        if (animRunning) {
+          ion.y += ion.vy;
+          if (ion.y < 125) {
+            ion.y = 188;
+          }
+        }
+        drawParticle(ion.x, ion.y, 12, '#10b981', 'Fe²⁺');
+      });
+
+      if (animRunning) frame++;
+      requestAnimationFrame(drawScene);
+    }
+
+    function drawParticle(x, y, r, color, label) {
+      ctx.beginPath();
+      ctx.arc(x, y, r, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 9px "JetBrains Mono", monospace';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, y);
+      ctx.textAlign = 'start';
+      ctx.textBaseline = 'alphabetic';
+    }
+
+    drawScene();
+
+    document.getElementById('toggleAnimBtn').addEventListener('click', (e) => {
+      animRunning = !animRunning;
+      e.target.textContent = animRunning ? 'Jeda Animasi' : 'Lanjutkan Animasi';
+    });
+
+    // 3. Interactive Deret Volta
+    const voltaMetals = [
+      { sym: 'K', name: 'Kalium', e0: '-2,93 V', role: 'left' },
+      { sym: 'Ca', name: 'Kalsium', e0: '-2,87 V', role: 'left' },
+      { sym: 'Na', name: 'Natrium', e0: '-2,71 V', role: 'left' },
+      { sym: 'Mg', name: 'Magnesium', e0: '-2,37 V', role: 'left' },
+      { sym: 'Al', name: 'Aluminium', e0: '-1,66 V', role: 'left' },
+      { sym: 'Zn', name: 'Seng', e0: '-0,76 V', role: 'left' },
+      { sym: 'Cr', name: 'Kromium', e0: '-0,74 V', role: 'left' },
+      { sym: 'Fe', name: 'Besi', e0: '-0,44 V', role: 'center' },
+      { sym: 'Ni', name: 'Nikel', e0: '-0,25 V', role: 'right' },
+      { sym: 'Sn', name: 'Timah', e0: '-0,14 V', role: 'right' },
+      { sym: 'Pb', name: 'Timbal', e0: '-0,13 V', role: 'right' },
+      { sym: 'Cu', name: 'Tembaga', e0: '+0,34 V', role: 'right' },
+      { sym: 'Ag', name: 'Perak', e0: '+0,80 V', role: 'right' },
+      { sym: 'Au', name: 'Emas', e0: '+1,50 V', role: 'right' }
+    ];
+
+    const voltaContainer = document.getElementById('voltaContainer');
+    const voltaInfo = document.getElementById('voltaInfo');
+
+    voltaMetals.forEach(m => {
+      const btn = document.createElement('button');
+      const baseStyle = m.role === 'center'
+        ? 'bg-orange-600 text-white border-orange-500 ring-2 ring-orange-400'
+        : m.role === 'left'
+          ? 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800 hover:bg-emerald-100'
+          : 'bg-rose-50 dark:bg-rose-950/50 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800 hover:bg-rose-100';
+
+      btn.className = `px-3.5 py-2 rounded-xl border font-mono font-bold text-sm transition ${baseStyle}`;
+      btn.textContent = m.sym;
+      btn.addEventListener('click', () => {
+        if (m.role === 'center') {
+          voltaInfo.innerHTML = `<strong>${m.name} (${m.sym}, E° = ${m.e0}):</strong> Logam utama yang diamati. Logam di sebelah kiri (${voltaMetals.filter(x=>x.role==='left').map(x=>x.sym).join(', ')}) dapat melindungi besi melalui perlindungan katodik.`;
+        } else if (m.role === 'left') {
+          voltaInfo.innerHTML = `<strong>${m.name} (${m.sym}, E° = ${m.e0}) — MELINDUNGI BESI:</strong> Karena E° ${m.sym} lebih kecil daripada Fe (-0,44 V), ${m.name} lebih mudah teroksidasi dan bertindak sebagai <em>anode korban</em>. Besi menjadi katode sehingga tidak berkarat.`;
+        } else {
+          voltaInfo.innerHTML = `<strong>${m.name} (${m.sym}, E° = ${m.e0}) — MEMPERCEPAT KARAT BESI:</strong> Karena E° ${m.sym} lebih besar daripada Fe (-0,44 V), besi bertindak sebagai anode yang lebih mudah melepas elektron sehingga perkaratan besi berlangsung lebih cepat.`;
+        }
+      });
+      voltaContainer.appendChild(btn);
+    });
+
+    // 4. Virtual Lab Simulation (5 Test Tubes)
+    const experiments = [
+      {
+        title: 'Tabung 1: Air Biasa (Terbuka)',
+        contents: 'H₂O + O₂ terlarut',
+        liquidColor: 'bg-sky-200/70 dark:bg-sky-900/50',
+        hasOil: false,
+        hasMg: false,
+        rate: 1.0,
+        explanation: 'Berkarat sedang. Terdapat air dan oksigen yang cukup untuk membentuk karat Fe₂O₃·xH₂O.'
+      },
+      {
+        title: 'Tabung 2: Air Dididihkan + Minyak',
+        contents: 'H₂O bebas O₂ + lapisan minyak',
+        liquidColor: 'bg-sky-100/60 dark:bg-sky-950/50',
+        hasOil: true,
+        hasMg: false,
+        rate: 0.0,
+        explanation: 'Tidak berkarat. Pendidihan mengusir O₂ terlarut, dan minyak mencegah O₂ udara masuk kembali.'
+      },
+      {
+        title: 'Tabung 3: Kristal CaCl₂ Anhidrat',
+        contents: 'Udara kering (tanpa H₂O)',
+        liquidColor: 'bg-slate-100/40 dark:bg-slate-800/30',
+        hasOil: false,
+        hasCaCl2: true,
+        rate: 0.0,
+        explanation: 'Tidak berkarat. CaCl₂ anhidrat bersifat higroskopis sehingga menyerap seluruh uap air di tabung.'
+      },
+      {
+        title: 'Tabung 4: Larutan Garam (NaCl)',
+        contents: 'H₂O + O₂ + Elektrolit NaCl',
+        liquidColor: 'bg-cyan-300/70 dark:bg-cyan-900/60',
+        hasOil: false,
+        hasMg: false,
+        rate: 2.2,
+        explanation: 'Berkarat SANGAT CEPAT. Ion Na⁺ dan Cl⁻ meningkatkan daya hantar listrik larutan secara drastis.'
+      },
+      {
+        title: 'Tabung 5: Air + Lilitan Pita Mg',
+        contents: 'H₂O + O₂ + Logam Mg',
+        liquidColor: 'bg-sky-200/70 dark:bg-sky-900/50',
+        hasOil: false,
+        hasMg: true,
+        rate: 0.0,
+        explanation: 'Besi tidak berkarat. Pita Magnesium (E° = -2,37 V) teroksidasi menggantikan besi (perlindungan katodik).'
+      }
+    ];
+
+    const tubesGrid = document.getElementById('tubesGrid');
+    const daySlider = document.getElementById('daySlider');
+    const dayLabel = document.getElementById('dayLabel');
+
+    function renderTubes(day) {
+      dayLabel.textContent = `Hari ke-${day}`;
+      tubesGrid.innerHTML = '';
+
+      experiments.forEach(exp => {
+        const rustLevel = Math.min(100, Math.round((day / 7) * 65 * exp.rate));
+        const statusBadge = day === 0
+          ? '<span class="text-slate-500">Kondisi Awal</span>'
+          : rustLevel === 0
+            ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold">Bebas Karat (0%)</span>'
+            : rustLevel > 70
+              ? `<span class="text-rose-600 dark:text-rose-400 font-bold">Karat Parah (${rustLevel}%)</span>`
+              : `<span class="text-amber-600 dark:text-amber-400 font-bold">Berkarat (${rustLevel}%)</span>`;
+
+        const card = document.createElement('div');
+        card.className = 'p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3';
+
+        card.innerHTML = `
+          <div>
+            <h4 class="font-bold text-sm">${exp.title}</h4>
+            <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">${exp.contents}</p>
+          </div>
+
+          <!-- Test Tube Graphic -->
+          <div class="relative mx-auto w-20 h-44 rounded-b-full border-2 border-slate-400 dark:border-slate-500 overflow-hidden bg-white/40 dark:bg-slate-900/40 flex items-end justify-center">
+            <!-- Liquid -->
+            <div class="w-full h-32 ${exp.liquidColor} relative transition-all">
+              ${exp.hasOil ? '<div class="w-full h-3 bg-amber-300/90 border-b border-amber-500"></div>' : ''}
+            </div>
+
+            <!-- CaCl2 granules -->
+            ${exp.hasCaCl2 ? '<div class="absolute bottom-1 w-14 h-5 rounded-b-full bg-white dark:bg-slate-200 border-t border-slate-300"></div>' : ''}
+
+            <!-- Iron Nail -->
+            <div class="absolute bottom-4 w-2.5 h-28 bg-gradient-to-b from-slate-300 to-slate-500 rounded-b-full shadow">
+              <!-- Nail Head -->
+              <div class="w-5 h-1.5 -ml-1.5 -mt-1 bg-slate-400 rounded"></div>
+              <!-- Rust Overlay on Nail -->
+              <div style="opacity: ${rustLevel / 100}" class="absolute inset-0 bg-gradient-to-t from-orange-700 via-amber-700 to-orange-600 rounded-b-full transition-opacity duration-300"></div>
+              <!-- Mg Ribbon -->
+              ${exp.hasMg ? `<div style="opacity: ${Math.max(0.25, 1 - day * 0.1)}" class="absolute top-12 -left-1 w-4.5 h-6 border-y-4 border-emerald-400"></div>` : ''}
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="text-xs flex justify-between items-center border-t border-slate-200 dark:border-slate-700 pt-2">
+              <span>Status:</span>
+              ${statusBadge}
+            </div>
+            <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-snug">${exp.explanation}</p>
+          </div>
+        `;
+        tubesGrid.appendChild(card);
+      });
+    }
+
+    renderTubes(0);
+    daySlider.addEventListener('input', (e) => renderTubes(Number(e.target.value)));
+
+    // 5. Interactive Quiz
+    const quizData = [
+      {
+        q: '1. Rumus kimia senyawa karat besi yang terbentuk pada proses korosi adalah...',
+        options: ['FeO·H₂O', 'Fe₂O₃·xH₂O', 'Fe(OH)₂', 'Fe₃O₄'],
+        answer: 1,
+        note: 'Karat besi adalah besi(III) oksida terhidrat dengan rumus Fe₂O₃·xH₂O.'
+      },
+      {
+        q: '2. Pada peristiwa perkaratan besi di lingkungan berair, reaksi yang terjadi di daerah anode adalah...',
+        options: [
+          'O₂(g) + 2H₂O(l) + 4e⁻ → 4OH⁻(aq)',
+          'Fe²⁺(aq) + 2e⁻ → Fe(s)',
+          'Fe(s) → Fe²⁺(aq) + 2e⁻',
+          '2H₂O(l) + 2e⁻ → H₂(g) + 2OH⁻(aq)'
+        ],
+        answer: 2,
+        note: 'Di anode selalu terjadi reaksi oksidasi, yaitu logam besi melepas elektron menjadi ion Fe²⁺.'
+      },
+      {
+        q: '3. Mengapa paku besi yang direndam dalam air mendidih dan ditutup lapisan minyak tidak mengalami perkaratan?',
+        options: [
+          'Minyak bertindak sebagai anode korban',
+          'Air mendidih mengubah potensial reduksi besi',
+          'Tidak terdapat gas oksigen (O₂) di dalam air maupun yang masuk dari udara',
+          'Suhu air tinggi menghentikan aliran elektron'
+        ],
+        answer: 2,
+        note: 'Pendidihan menghilangkan O₂ terlarut dan lapisan minyak menghalangi O₂ udara masuk ke dalam air.'
+      },
+      {
+        q: '4. Perlindungan pipa besi bawah tanah dengan menghubungkannya pada lempengan logam Magnesium (Mg) disebut...',
+        options: ['Galvanisasi', 'Tin Plating', 'Perlindungan Katodik (Anode Korban)', 'Elektroplating Kromium'],
+        answer: 2,
+        note: 'Magnesium memiliki E° lebih kecil (-2,37 V) dibanding Fe (-0,44 V) sehingga Mg dikorbankan teroksidasi dan besi menjadi katode.'
+      },
+      {
+        q: '5. Manakah pasangan logam berikut yang jika bersentuhan dengan besi akan MEMPERCEPAT korosi besi?',
+        options: ['Seng (Zn) dan Magnesium (Mg)', 'Tembaga (Cu) dan Timah (Sn)', 'Aluminium (Al) dan Kalsium (Ca)', 'Natrium (Na) dan Kalium (K)'],
+        answer: 1,
+        note: 'Cu (+0,34 V) dan Sn (-0,14 V) memiliki potensial reduksi standar lebih positif daripada Fe (-0,44 V) sehingga besi bertindak sebagai anode dan cepat berkarat.'
+      }
+    ];
+
+    const quizBox = document.getElementById('quizBox');
+    let userAnswers = new Array(quizData.length).fill(null);
+
+    function renderQuiz() {
+      quizBox.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const qDiv = document.createElement('div');
+        qDiv.className = 'space-y-3 pb-5 border-b border-slate-200 dark:border-slate-800 last:border-b-0 last:pb-0';
+
+        const optionsHtml = item.options.map((opt, optIdx) => {
+          const isSelected = userAnswers[idx] === optIdx;
+          return `
+            <button onclick="selectOption(${idx}, ${optIdx})"
+              class="w-full text-left px-4 py-2.5 rounded-xl border text-sm font-medium transition ${
+                isSelected
+                  ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
+                  : 'bg-slate-50 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 hover:border-orange-400'
+              }">
+              ${String.fromCharCode(65 + optIdx)}. ${opt}
+            </button>
+          `;
+        }).join('');
+
+        qDiv.innerHTML = `
+          <p class="font-bold text-base">${item.q}</p>
+          <div class="grid sm:grid-cols-2 gap-2.5">${optionsHtml}</div>
+          <div id="feedback-${idx}" class="hidden text-xs p-3 rounded-xl"></div>
+        `;
+        quizBox.appendChild(qDiv);
+      });
+
+      const actionDiv = document.createElement('div');
+      actionDiv.className = 'pt-2 flex flex-wrap items-center justify-between gap-4';
+      actionDiv.innerHTML = `
+        <button onclick="gradeQuiz()" class="px-6 py-3 rounded-xl font-bold text-white bg-orange-600 hover:bg-orange-700 shadow-md transition">
+          Periksa Jawaban & Lihat Skor
+        </button>
+        <div id="quizScore" class="font-extrabold text-lg"></div>
+      `;
+      quizBox.appendChild(actionDiv);
+    }
+
+    window.selectOption = function(qIdx, optIdx) {
+      userAnswers[qIdx] = optIdx;
+      renderQuiz();
+    };
+
+    window.gradeQuiz = function() {
+      let score = 0;
+      quizData.forEach((item, idx) => {
+        const fb = document.getElementById(`feedback-${idx}`);
+        fb.classList.remove('hidden');
+        if (userAnswers[idx] === item.answer) {
+          score++;
+          fb.className = 'text-xs p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-800';
+          fb.innerHTML = `<strong>Benar!</strong> ${item.note}`;
+        } else {
+          fb.className = 'text-xs p-3 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-800';
+          fb.innerHTML = `<strong>Kurang tepat.</strong> Jawaban benar: <strong>${String.fromCharCode(65 + item.answer)}</strong>. ${item.note}`;
+        }
+      });
+
+      const finalScore = Math.round((score / quizData.length) * 100);
+      document.getElementById('quizScore').innerHTML = `Skor Kamu: <span class="text-orange-600 dark:text-orange-400 font-mono">${finalScore}/100</span> (${score} dari ${quizData.length} benar)`;
+    };
+
+    renderQuiz();
+  </script>
+</body>
+</html>
